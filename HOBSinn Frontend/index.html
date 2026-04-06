@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HOBS – Waste Management Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/> 
+<link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     POPUP ANNOUNCEMENT
+════════════════════════════════════════════════════ -->
+<div id="popup-overlay">
+  <div id="popup-box">
+    <div class="popup-banner">
+      <div class="popup-icon">🌿</div>
+      <h2 data-i18n="popup_title">Welcome to HOBS Platform</h2>
+      <p data-i18n="popup_sub">Your intelligent waste management & environmental health hub.</p>
+    </div>
+    <div class="popup-body">
+      <p data-i18n="popup_body1">We have launched our <strong>2025 Clean City Campaign</strong>! Join thousands of residents reducing waste and improving community health. Explore the Campaigns tab to get involved.</p>
+      <p style="margin-top:12px;font-size:0.82rem;color:var(--muted);" data-i18n="popup_body2">⚠️ Scheduled pickups for <strong>Molyko & Bonduma</strong> zones are moved to Wednesday this week due to road maintenance.</p>
+      <div class="popup-actions">
+        <button class="btn-popup-primary" onclick="closePopup()" data-i18n="popup_cta">Get Started</button>
+        <button class="btn-popup-secondary" onclick="closePopup()" data-i18n="popup_dismiss">Dismiss</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CAMPAIGN NEWS TICKER
+════════════════════════════════════════════════════ -->
+<div class="campaign-ticker">
+  <span class="ticker-inner" id="ticker-text">
+    🌿 Join the Clean Buea 2025 Campaign — 4,820 participants so far
+    <span class="ticker-sep">◆</span>
+    ♻️ Recycling Drive: Drop your plastics at collection points every Saturday
+    <span class="ticker-sep">◆</span>
+    🏥 Free Health Screening — Molyko Community Centre, April 12
+    <span class="ticker-sep">◆</span>
+    🌿 Join the Clean Buea 2025 Campaign — 4,820 participants so far
+    <span class="ticker-sep">◆</span>
+    ♻️ Recycling Drive: Drop your plastics at collection points every Saturday
+    <span class="ticker-sep">◆</span>
+    🏥 Free Health Screening — Molyko Community Centre, April 12
+  </span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<div class="hero" id="home-page">
+  <nav>
+    <div class="logo">HOB<span>S</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home-page')"><span data-i18n="nav_home">Home</span></a>
+      <a href="#" onclick="openLogin('admin')"><span data-i18n="nav_admin">Admin</span></a>
+      <a href="#" onclick="openLogin('pickup')"><span data-i18n="nav_pickup">Pickup Agent</span></a>
+      <a href="#" onclick="openLogin('client')"><span data-i18n="nav_client">Client</span></a>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('pid')">PID</button>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> <span data-i18n="hero_badge">Live Waste Management System</span></div>
+    <h1><span data-i18n="hero_h1a">Smart Waste.</span><br/><em data-i18n="hero_h1b">Cleaner Cities.</em><br/><span data-i18n="hero_h1c">Healthier Lives.</span></h1>
+    <p data-i18n="hero_sub">HOBS connects communities, pickup agents, and administrators for seamless, data-driven waste collection across Cameroon.</p>
+  </div>
+
+  <!-- ─── LOGIN CARDS (spaced from title with padding-top in .login-section) ─── -->
+  <div class="login-section">
+    <div class="login-section-title">
+      <h2 data-i18n="portal_title">Select Your Portal</h2>
+      <p data-i18n="portal_sub">Each role has a tailored experience built for your needs.</p>
+    </div>
+    <div class="login-cards">
+      <!-- Admin -->
+      <div class="login-card card-admin" onclick="openLogin('admin')">
+        <div class="card-icon">🛡️</div>
+        <h3 data-i18n="card_admin_title">Administrator</h3>
+        <p data-i18n="card_admin_desc">Manage zones, monitor pickups, oversee agents, view analytics, and publish campaigns.</p>
+        <button class="btn-card" data-i18n="card_admin_btn">Login as Admin</button>
+      </div>
+      <!-- Pickup Agent -->
+      <div class="login-card card-pickup" onclick="openLogin('pickup')">
+        <div class="card-icon">🚛</div>
+        <h3 data-i18n="card_pickup_title">Pickup Agent</h3>
+        <p data-i18n="card_pickup_desc">View your assigned routes, mark collections complete, and report zone issues in real time.</p>
+        <button class="btn-card" data-i18n="card_pickup_btn">Login as Agent</button>
+      </div>
+      <!-- Client -->
+      <div class="login-card card-client" onclick="openLogin('client')">
+        <div class="card-icon">🏠</div>
+        <h3 data-i18n="card_client_title">Client / Resident</h3>
+        <p data-i18n="card_client_desc">Schedule waste pickups, choose waste types, track your collection history and join campaigns.</p>
+        <button class="btn-card" data-i18n="card_client_btn">Login as Client</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     LOGIN MODAL
+════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title" data-i18n="login_title">Login</h3>
+      <button class="modal-close" onclick="closeLogin()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label data-i18n="login_email">Email Address</label>
+        <input type="email" placeholder="you@example.com" id="login-email"/>
+      </div>
+      <div class="form-group">
+        <label data-i18n="login_pass">Password</label>
+        <input type="password" placeholder="••••••••" id="login-pass"/>
+      </div>
+      <div class="form-group" id="zone-group" style="display:none">
+        <label data-i18n="login_zone">Your Zone / Neighbourhood</label>
+        <select id="zone-select">
+          <option value="">— Select your city —</option>
+          <optgroup label="Buea">
+            <option>Molyko</option><option>Bonduma</option><option>Great Soppo</option>
+            <option>Mile 16</option><option>Buea Town</option><option>Bolifamba</option>
+          </optgroup>
+          <optgroup label="Douala">
+            <option>Bonanjo</option><option>Akwa</option><option>Makepe</option>
+            <option>Bepanda</option><option>Kotto</option><option>Logpom</option>
+          </optgroup>
+          <optgroup label="Yaoundé">
+            <option>Bastos</option><option>Mfoundi</option><option>Mvog-Mbi</option>
+            <option>Essos</option><option>Biyem-Assi</option>
+          </optgroup>
+          <optgroup label="Bamenda">
+            <option>Commercial Avenue</option><option>Up Station</option><option>Nkwen</option>
+          </optgroup>
+          <optgroup label="Bafoussam">
+            <option>Tamdja</option><option>Djeleng</option><option>Kouoptamo</option>
+          </optgroup>
+          <optgroup label="Other Cities">
+            <option>Limbé</option><option>Kribi</option><option>Garoua</option>
+            <option>Maroua</option><option>Ngaoundéré</option><option>Bertoua</option>
+          </optgroup>
+        </select>
+      </div>
+      <button class="btn-login-submit" onclick="doLogin()" data-i18n="login_btn">Sign In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ADMIN DASHBOARD
+════════════════════════════════════════════════════ -->
+<div id="admin-dashboard" class="dashboard">
+  <div class="role-banner">
+    <span>🛡️ <strong>Administrator Dashboard</strong> — Full access mode</span>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+  <div style="padding:32px 0 0;">
+    <div class="dash-header">
+      <h2>Overview</h2>
+      <div class="dash-tabs">
+        <button class="tab-btn active" onclick="switchTab('admin','overview')">Overview</button>
+        <button class="tab-btn" onclick="switchTab('admin','agents')">Agents</button>
+        <button class="tab-btn" onclick="switchTab('admin','clients')">Clients</button>
+        <button class="tab-btn" onclick="switchTab('admin','campaigns')">Campaigns</button>
+        <button class="tab-btn" onclick="switchTab('admin','reports')">Reports</button>
+      </div>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-content active" id="admin-overview">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Pickups Today</div><div class="stat-value">148</div><div class="stat-sub">↑ 12% from yesterday</div></div>
+        <div class="stat-card"><div class="stat-label">Active Agents</div><div class="stat-value">34</div><div class="stat-sub">6 on standby</div></div>
+        <div class="stat-card"><div class="stat-label">Registered Clients</div><div class="stat-value">2,841</div><div class="stat-sub">+23 this week</div></div>
+        <div class="stat-card"><div class="stat-label">Campaign Reach</div><div class="stat-value">9.2K</div><div class="stat-sub">Across 4 campaigns</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3 data-i18n="admin_activity">Recent Pickup Activity</h3>
+          <span class="badge badge-green" data-i18n="live_badge">Live</span>
+        </div>
+        <table>
+          <tr><th data-i18n="th_agent">Agent</th><th data-i18n="th_zone">Zone</th><th data-i18n="th_collections">Collections</th><th data-i18n="th_status">Status</th><th data-i18n="th_time">Time</th></tr>
+          <tr><td>Marcel T.</td><td>Molyko</td><td>22</td><td><span class="badge badge-green" data-i18n="status_completed">Completed</span></td><td>08:45 AM</td></tr>
+          <tr><td>Agnes N.</td><td>Bonduma</td><td>18</td><td><span class="badge badge-blue" data-i18n="status_inprogress">In Progress</span></td><td>09:10 AM</td></tr>
+          <tr><td>Paul E.</td><td>Great Soppo</td><td>9</td><td><span class="badge badge-warn" data-i18n="status_delayed">Delayed</span></td><td>09:30 AM</td></tr>
+          <tr><td>Claire B.</td><td>Buea Town</td><td>25</td><td><span class="badge badge-green" data-i18n="status_completed">Completed</span></td><td>07:55 AM</td></tr>
+          <tr><td>Remy K.</td><td>Mile 16</td><td>0</td><td><span class="badge badge-gray" data-i18n="status_notstarted">Not Started</span></td><td>—</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Agents Tab -->
+    <div class="tab-content" id="admin-agents">
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Pickup Agents</h3>
+          <button class="btn-primary" style="font-size:0.82rem;padding:9px 18px;">+ Add Agent</button>
+        </div>
+        <table>
+          <tr><th data-i18n="th_name">Name</th><th data-i18n="th_zone">Zone</th><th data-i18n="th_vehicle">Vehicle</th><th data-i18n="th_pickups_month">Pickups (Month)</th><th data-i18n="th_status">Status</th></tr>
+          <tr><td>Marcel Tabi</td><td>Molyko</td><td>Truck #04</td><td>312</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Agnes Ngo</td><td>Bonduma</td><td>Truck #07</td><td>287</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Paul Essama</td><td>Great Soppo</td><td>Truck #12</td><td>198</td><td><span class="badge badge-warn" data-i18n="status_leave">On Leave</span></td></tr>
+          <tr><td>Claire Biya</td><td>Buea Town</td><td>Truck #03</td><td>340</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Clients Tab -->
+    <div class="tab-content" id="admin-clients">
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Registered Clients</h3>
+          <button class="btn-primary" style="font-size:0.82rem;padding:9px 18px;">+ Add Client</button>
+        </div>
+        <table>
+          <tr><th data-i18n="th_name">Name</th><th data-i18n="th_zone">Zone</th><th data-i18n="th_waste_type">Waste Type</th><th data-i18n="th_last_pickup">Last Pickup</th><th data-i18n="th_status">Status</th></tr>
+          <tr><td>Jean-Marc F.</td><td>Molyko</td><td>General, Organic</td><td>Apr 4</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Marie Nkembi</td><td>Bonduma</td><td>Recyclable</td><td>Apr 3</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Patrick Eto</td><td>Great Soppo</td><td>General</td><td>Mar 28</td><td><span class="badge badge-warn" data-i18n="status_pending">Pending</span></td></tr>
+          <tr><td>Solange D.</td><td>Buea Town</td><td>Hazardous</td><td>Apr 1</td><td><span class="badge badge-red" data-i18n="status_flagged">Flagged</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Campaigns Tab (Admin) -->
+    <div class="tab-content" id="admin-campaigns">
+      <div class="dash-header" style="margin-bottom:20px;">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;">Active Campaigns</h3>
+        <button class="btn-primary" style="font-size:0.82rem;padding:9px 18px;" onclick="openCreateCampaign()">+ New Campaign</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <tr><th data-i18n="th_campaign">Campaign</th><th data-i18n="th_type">Type</th><th data-i18n="th_reach">Reach</th><th data-i18n="th_progress">Progress</th><th data-i18n="th_status">Status</th></tr>
+          <tr><td>Clean Buea 2025</td><td>Environmental</td><td>4,820</td><td>72%</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Plastic Free April</td><td>Recycling</td><td>2,100</td><td>41%</td><td><span class="badge badge-green" data-i18n="status_active">Active</span></td></tr>
+          <tr><td>Community Health Drive</td><td>Health</td><td>1,560</td><td>58%</td><td><span class="badge badge-blue" data-i18n="status_ongoing">Ongoing</span></td></tr>
+          <tr><td>Air Quality Awareness</td><td>Environmental</td><td>890</td><td>25%</td><td><span class="badge badge-warn" data-i18n="status_starting">Starting</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reports Tab -->
+    <div class="tab-content" id="admin-reports">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Tonnes Collected (April)</div><div class="stat-value">487t</div><div class="stat-sub">↑ 8% vs March</div></div>
+        <div class="stat-card"><div class="stat-label">Recycling Rate</div><div class="stat-value">34%</div><div class="stat-sub">Target: 40%</div></div>
+        <div class="stat-card"><div class="stat-label">Missed Pickups</div><div class="stat-value">12</div><div class="stat-sub">↓ 3 from last week</div></div>
+        <div class="stat-card"><div class="stat-label">Client Satisfaction</div><div class="stat-value">4.6★</div><div class="stat-sub">Based on 340 ratings</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PICKUP AGENT DASHBOARD
+════════════════════════════════════════════════════ -->
+<div id="pickup-dashboard" class="dashboard">
+  <div class="role-banner pickup-banner">
+    <span>🚛 <strong>Pickup Agent Portal</strong> — Route & Collection Management</span>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+  <div style="padding:32px 0 0;">
+    <div class="dash-header">
+      <h2>My Dashboard</h2>
+      <div class="dash-tabs">
+        <button class="tab-btn active" onclick="switchTab('pickup','route')">Today's Route</button>
+        <button class="tab-btn" onclick="switchTab('pickup','history')">Collection History</button>
+        <button class="tab-btn" onclick="switchTab('pickup','issues')">Report Issue</button>
+        <button class="tab-btn" onclick="switchTab('pickup','campaigns')">Campaigns</button>
+      </div>
+    </div>
+
+    <!-- Route Tab -->
+    <div class="tab-content active" id="pickup-route">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label" data-i18n="route_zone">Assigned Zone</div><div class="stat-value" style="font-size:1.4rem">Molyko</div><div class="stat-sub" data-i18n="route_sector">Sector B — 3 streets</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="route_stops">Stops Today</div><div class="stat-value">28</div><div class="stat-sub" data-i18n="route_done">8 completed</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="route_start">Start Time</div><div class="stat-value" style="font-size:1.4rem">07:30</div><div class="stat-sub" data-i18n="route_schedule">On schedule</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="route_vehicle">Vehicle</div><div class="stat-value" style="font-size:1.4rem">Truck #04</div><div class="stat-sub" data-i18n="route_capacity">Capacity: 60%</div></div>
+      </div>
+      <div class="route-map">
+        <div class="map-icon">🗺️</div>
+        <p><strong data-i18n="route_map_title">Route Map</strong> — Molyko Sector B</p>
+        <p style="margin-top:6px;font-size:0.82rem;">UB Junction → Molyko Main Road → Commercial Road → GRA Road</p>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header"><h3 data-i18n="route_checklist">Pickup Checklist</h3><span class="badge badge-blue">8 / 28 Done</span></div>
+        <ul class="pickup-checklist">
+          <li><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span><strong>12 UB Junction Road</strong> — General Waste</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">07:45 AM</span></li>
+          <li><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span><strong>24 Molyko Main Road</strong> — Organic + Recyclable</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">08:00 AM</span></li>
+          <li><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span><strong>3 Commercial Road</strong> — General Waste</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">08:20 AM</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span><strong>15 Commercial Road</strong> — Hazardous</span><span style="margin-left:auto;font-size:0.78rem;color:var(--warn);">⚠ Special handling</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span><strong>8 GRA Road</strong> — General Waste</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">Pending</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span><strong>22 GRA Road</strong> — Recyclable</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">Pending</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span><strong>5 Mile 16 Junction</strong> — Organic + General</span><span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">Pending</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" id="pickup-history">
+      <div class="table-card">
+        <div class="table-card-header"><h3 data-i18n="hist_title">My Collection History</h3></div>
+        <table>
+          <tr><th data-i18n="th_date">Date</th><th data-i18n="th_zone">Zone</th><th data-i18n="th_collections">Collections</th><th data-i18n="th_weight">Weight (kg)</th><th data-i18n="th_status">Status</th></tr>
+          <tr><td>Apr 5</td><td>Molyko</td><td>28</td><td>620</td><td><span class="badge badge-green" data-i18n="status_complete">Complete</span></td></tr>
+          <tr><td>Apr 4</td><td>Molyko</td><td>26</td><td>574</td><td><span class="badge badge-green" data-i18n="status_complete">Complete</span></td></tr>
+          <tr><td>Apr 3</td><td>Bonduma (cover)</td><td>14</td><td>310</td><td><span class="badge badge-green" data-i18n="status_complete">Complete</span></td></tr>
+          <tr><td>Apr 2</td><td>Molyko</td><td>28</td><td>640</td><td><span class="badge badge-green" data-i18n="status_complete">Complete</span></td></tr>
+          <tr><td>Apr 1</td><td>Molyko</td><td>22</td><td>490</td><td><span class="badge badge-warn" data-i18n="status_partial">Partial</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Issue Tab -->
+    <div class="tab-content" id="pickup-issues">
+      <div class="form-card">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:20px;">Report a Zone Issue</h3>
+        <div class="form-group"><label>Issue Type</label>
+          <select><option>Overflowing bin</option><option>Blocked road</option><option>Hazardous waste exposed</option><option>Vehicle breakdown</option><option>Client not present</option><option>Other</option></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Location / Address</label><input type="text" placeholder="e.g. 15 Ave de Gaulle"/></div>
+          <div class="form-group"><label>Priority</label><select><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div>
+        </div>
+        <div class="form-group"><label>Description</label><input type="text" placeholder="Describe the issue…"/></div>
+        <div class="flex gap-12 mt-24">
+          <button class="btn-primary">Submit Report</button>
+          <button class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaigns (Pickup) -->
+    <div class="tab-content" id="pickup-campaigns">
+      <div id="campaigns-grid-pickup"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CLIENT DASHBOARD
+════════════════════════════════════════════════════ -->
+<div id="client-dashboard" class="dashboard">
+  <div class="role-banner client-banner">
+    <span>🏠 <strong>Client / Resident Portal</strong> — Schedule & Track Your Waste Pickups</span>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+  <div style="padding:32px 0 0;">
+    <div class="dash-header">
+      <h2>My Account</h2>
+      <div class="dash-tabs">
+        <button class="tab-btn active" onclick="switchTab('client','schedule')">Schedule Pickup</button>
+        <button class="tab-btn" onclick="switchTab('client','history')">My History</button>
+        <button class="tab-btn" onclick="switchTab('client','notifications')">Notifications</button>
+        <button class="tab-btn" onclick="switchTab('client','campaigns')">Campaigns</button>
+      </div>
+    </div>
+
+    <!-- Schedule Tab — CLIENT ONLY FEATURE -->
+    <div class="tab-content active" id="client-schedule">
+      <div class="client-request-card">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:6px;" data-i18n="sched_title">📅 Request a Pickup</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;" data-i18n="sched_sub">Choose your waste type and preferred slot. Our team will confirm within 2 hours.</p>
+        <div class="form-group"><label data-i18n="sched_address">Your Address</label><input type="text" placeholder="e.g. 12 Molyko Road, Buea" data-i18n-placeholder="sched_address_ph"/></div>
+        <div class="form-group"><label data-i18n="sched_waste">Select Waste Type(s)</label>
+          <div class="waste-types">
+            <button class="waste-type-btn active" onclick="toggleWaste(this)">🗑️ <span data-i18n="waste_general">General</span></button>
+            <button class="waste-type-btn" onclick="toggleWaste(this)">🍂 <span data-i18n="waste_organic">Organic</span></button>
+            <button class="waste-type-btn" onclick="toggleWaste(this)">♻️ <span data-i18n="waste_recycle">Recyclable</span></button>
+            <button class="waste-type-btn" onclick="toggleWaste(this)">⚗️ <span data-i18n="waste_hazard">Hazardous</span></button>
+            <button class="waste-type-btn" onclick="toggleWaste(this)">🛋️ <span data-i18n="waste_bulky">Bulky Items</span></button>
+            <button class="waste-type-btn" onclick="toggleWaste(this)">🔋 <span data-i18n="waste_ewaste">E-Waste</span></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="sched_bags">Number of Waste Bags</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+            <button onclick="changeBags(-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid #dde;background:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mid);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='#dde'">−</button>
+            <span id="bag-count" style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--dark);min-width:32px;text-align:center;">1</span>
+            <button onclick="changeBags(1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid #dde;background:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mid);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='#dde'">+</button>
+            <span style="font-size:0.82rem;color:var(--muted);" data-i18n="sched_bags_hint">Standard 30L bags</span>
+          </div>
+          <div class="price-summary visible" id="price-summary">
+            <div class="price-row"><span data-i18n="price_per_bag">Price per bag</span><span>500 FCFA</span></div>
+            <div class="price-row" id="price-bags-row"><span data-i18n="price_bags">Bags</span><span id="price-bags-count">1 × 500 FCFA</span></div>
+            <div class="price-row total-row"><span style="font-weight:600;" data-i18n="price_total">Total</span><span class="price-total" id="price-total">500 FCFA</span></div>
+          </div>
+        </div>
+        <div class="form-group"><label data-i18n="sched_slot">Preferred Pickup Slot</label>
+          <div class="schedule-slots">
+            <div class="slot-btn" onclick="selectSlot(this)"><strong data-i18n="day_mon">Mon</strong><br/>07:00–10:00</div>
+            <div class="slot-btn selected" onclick="selectSlot(this)"><strong data-i18n="day_tue">Tue</strong><br/>07:00–10:00</div>
+            <div class="slot-btn" onclick="selectSlot(this)"><strong data-i18n="day_wed">Wed</strong><br/>10:00–13:00</div>
+            <div class="slot-btn" onclick="selectSlot(this)"><strong data-i18n="day_thu">Thu</strong><br/>07:00–10:00</div>
+            <div class="slot-btn" onclick="selectSlot(this)"><strong data-i18n="day_fri">Fri</strong><br/>13:00–16:00</div>
+            <div class="slot-btn" onclick="selectSlot(this)"><strong data-i18n="day_sat">Sat</strong><br/>08:00–11:00</div>
+          </div>
+        </div>
+        <div class="form-group mt-16"><label data-i18n="sched_notes">Additional Notes</label><input type="text" data-i18n-placeholder="sched_notes_ph" placeholder="e.g. Gate code, large volume, etc."/></div>
+        <div class="flex gap-12 mt-24">
+          <button class="btn-primary" onclick="confirmPickup()" data-i18n="sched_confirm">Confirm Request →</button>
+          <button class="btn-secondary" data-i18n="sched_clear">Clear</button>
+        </div>
+      </div>
+      <!-- Confirmation message -->
+      <div id="pickup-confirm-msg" style="display:none;margin-top:20px;background:#e8f5ee;border-radius:14px;padding:20px 24px;border:1.5px solid var(--green-light);">
+        <strong style="color:var(--green);font-family:'Syne',sans-serif;" data-i18n="confirm_title">✅ Pickup Requested!</strong>
+        <p style="font-size:0.88rem;color:var(--mid);margin-top:6px;" data-i18n="confirm_body">Your request has been submitted. You'll receive a confirmation once an agent is assigned. Estimated arrival: <strong>Tuesday, 07:00–10:00 AM</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Client History -->
+    <div class="tab-content" id="client-history">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Pickups</div><div class="stat-value">47</div><div class="stat-sub">Since Jan 2024</div></div>
+        <div class="stat-card"><div class="stat-label">Recycled Items</div><div class="stat-value">218kg</div><div class="stat-sub">Well done! ♻️</div></div>
+        <div class="stat-card"><div class="stat-label">Next Pickup</div><div class="stat-value" style="font-size:1.4rem">Tue Apr 8</div><div class="stat-sub">07:00–10:00 AM</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header"><h3>Pickup History</h3></div>
+        <table>
+          <tr><th>Date</th><th>Waste Type</th><th>Agent</th><th>Status</th></tr>
+          <tr><td>Apr 2, 2025</td><td>General + Organic</td><td>Marcel T.</td><td><span class="badge badge-green">Collected</span></td></tr>
+          <tr><td>Mar 26, 2025</td><td>Recyclable</td><td>Agnes N.</td><td><span class="badge badge-green">Collected</span></td></tr>
+          <tr><td>Mar 19, 2025</td><td>General</td><td>Claire B.</td><td><span class="badge badge-green">Collected</span></td></tr>
+          <tr><td>Mar 12, 2025</td><td>General + Bulky</td><td>Marcel T.</td><td><span class="badge badge-warn">Partial</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="tab-content" id="client-notifications">
+      <div class="notif-list">
+        <div class="notif-item">
+          <div class="notif-icon">✅</div>
+          <div class="notif-text"><h4 data-i18n="notif1_title">Pickup Confirmed</h4><p data-i18n="notif1_body">Your Tuesday 07:00–10:00 AM pickup has been confirmed. Agent: Marcel T.</p></div>
+          <div class="notif-time" data-i18n="time_2h">2h ago</div>
+        </div>
+        <div class="notif-item warn">
+          <div class="notif-icon">⚠️</div>
+          <div class="notif-text"><h4 data-i18n="notif2_title">Schedule Change</h4><p data-i18n="notif2_body">Your Wednesday pickup has been moved to Thursday due to public works in Molyko.</p></div>
+          <div class="notif-time" data-i18n="time_yesterday">Yesterday</div>
+        </div>
+        <div class="notif-item info">
+          <div class="notif-icon">♻️</div>
+          <div class="notif-text"><h4 data-i18n="notif3_title">Campaign Invitation</h4><p data-i18n="notif3_body">You've been invited to join the Plastic Free April campaign. Tap Campaigns to sign up.</p></div>
+          <div class="notif-time" data-i18n="time_2d">2 days ago</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon">🏥</div>
+          <div class="notif-text"><h4 data-i18n="notif4_title">Health Screening Event</h4><p data-i18n="notif4_body">Free health screening at Molyko Community Centre on April 12 — sponsored by HOBS.</p></div>
+          <div class="notif-time" data-i18n="time_3d">3 days ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client Campaigns -->
+    <div class="tab-content" id="client-campaigns">
+      <div id="campaigns-grid-client"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CAMPAIGN DETAIL MODAL
+════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="campaign-modal">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header" id="camp-modal-header">
+      <h3 id="camp-modal-title">Campaign</h3>
+      <button class="modal-close" onclick="closeCampaignModal()">✕</button>
+    </div>
+    <div class="modal-body" id="camp-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer>
+  <strong>HOBS Waste Management Platform</strong><br/>
+  <span style="font-size:0.8rem;margin-top:6px;display:block;" data-i18n="footer_sub">Buea, Cameroon &nbsp;·&nbsp; © 2025 HOBS &nbsp;·&nbsp; Built for cleaner, healthier communities</span>
+</footer>
+
+<!-- ─────────────────────────────────────────────────
+     JAVASCRIPT
+──────────────────────────────────────────────────── -->
+<script src="script.js"></script>
+</body>
+</html>
